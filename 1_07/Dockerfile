@@ -11,4 +11,5 @@ RUN apt-get update && apt-get install -y curl && rm -rf /var/lib/apt/lists/*
 COPY script.sh .
 
 # Executa o script automaticamente quando o contêiner iniciar
-CMD ["./script.sh"]
+#CMD ["./script.sh"]
+ENTRYPOINT [ "./script.sh" ]

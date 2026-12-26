@@ -1,1 +1,23 @@
-# use here COPY 1_13 .
+FROM golang:1.16
+
+WORKDIR /usr/src/app
+
+# Copia os arquivos de dependências da pasta 1_13
+COPY 1_13/go.mod 1_13/go.sum ./
+RUN go mod download
+
+# Copia o restante do código-fonte do backend da pasta 1_13
+COPY 1_13 .
+
+# Compila o binário "server"
+RUN go build
+
+# Roda os testes
+RUN go test ./...
+
+# Libera o CORS para requisições vindas do frontend (porta 5001)
+ENV REQUEST_ORIGIN=http://localhost:5001
+
+EXPOSE 8080
+
+CMD ["./server"]
